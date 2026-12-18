@@ -179,6 +179,39 @@ td,th{border-color:#dce5ed!important}
 #meeting.fullscreen-mode .meeting-slide .tablewrap{max-height:calc(100vh - 330px)}
 @media(max-width:700px){#meeting.fullscreen-mode{padding:10px}#meeting.fullscreen-mode .meeting-slide .cards{grid-template-columns:repeat(2,minmax(0,1fr))}#meeting.fullscreen-mode .meeting-slide .meeting-charts{grid-template-columns:1fr}#meeting.fullscreen-mode .meeting-slide.active{min-height:calc(100vh - 95px)}.meeting-slide-controls{gap:8px;padding:8px}.meeting-slide-controls .btn{padding:9px 10px;font-size:12px}}
 
+
+/* === SLIDE 2 COMPACT ROSTER + PRESENTATION COLOR THEME === */
+#meeting.fullscreen-mode{background:linear-gradient(135deg,#dcecf5 0%,#e8f4f1 48%,#dce8f5 100%)!important;color:#18334c}
+#meeting.fullscreen-mode .meeting-slide{background:transparent}
+#meeting.fullscreen-mode .meeting-roster-section{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(231,245,244,.96));border:1px solid #c6dce5;border-top:5px solid #138b91;box-shadow:0 12px 28px rgba(18,65,90,.10);padding:clamp(10px,1.3vw,18px);margin-top:10px}
+#meeting.fullscreen-mode .meeting-roster-section .meeting-section-heading{margin-bottom:8px}
+#meeting.fullscreen-mode .meeting-roster-section .meeting-section-heading h2{font-size:clamp(17px,1.7vw,24px);margin:2px 0 3px}
+#meeting.fullscreen-mode .meeting-roster-section .meeting-section-heading p{font-size:11px}
+#meeting.fullscreen-mode .roster-control{padding:7px 10px;margin:7px 0;background:linear-gradient(90deg,#e7f2fb,#e5f5f0);border-color:#c9dfe6;border-radius:10px;gap:7px}
+#meeting.fullscreen-mode .roster-control .btn{padding:7px 10px;font-size:11px}
+#meeting.fullscreen-mode #preparedStatus{font-size:10px;margin:4px 0 7px}
+#meeting.fullscreen-mode .location-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+#meeting.fullscreen-mode .location-card{padding:8px 9px;border-radius:11px!important;min-width:0;background:linear-gradient(150deg,#fff,#f0f7fb);box-shadow:0 4px 12px rgba(17,58,82,.07)!important;border:1px solid #cddfe8!important}
+#meeting.fullscreen-mode .location-card:nth-child(5n+2){background:linear-gradient(150deg,#fff,#edf6ff)}
+#meeting.fullscreen-mode .location-card:nth-child(5n+3){background:linear-gradient(150deg,#fff,#eef8f4)}
+#meeting.fullscreen-mode .location-card:nth-child(5n+4){background:linear-gradient(150deg,#fff,#f4f1ff)}
+#meeting.fullscreen-mode .location-card:nth-child(5n){background:linear-gradient(150deg,#fff,#fff6e9)}
+#meeting.fullscreen-mode .location-card h3{font-size:clamp(10px,.9vw,13px);line-height:1.2;margin:0 0 5px;padding-bottom:5px;border-bottom:1px solid #d7e4ec}
+#meeting.fullscreen-mode .location-card h3 .pill{font-size:9px;padding:2px 5px;white-space:nowrap}
+#meeting.fullscreen-mode .location-card h4{font-size:9px;margin:5px 0 3px}
+#meeting.fullscreen-mode .person{display:flex;flex-direction:row;align-items:center;gap:6px;padding:5px 0;font-size:10px;min-width:0}
+#meeting.fullscreen-mode .roster-photo{width:42px;height:50px;border-radius:6px;object-fit:cover}
+#meeting.fullscreen-mode .person>div{min-width:0;overflow-wrap:anywhere}
+#meeting.fullscreen-mode .person strong{font-size:10px;line-height:1.2;margin-bottom:2px}
+#meeting.fullscreen-mode .person span{font-size:9px;line-height:1.25;color:#617386}
+#meeting.fullscreen-mode .roster-history{margin-top:8px;padding-top:6px}
+#meeting.fullscreen-mode .roster-history h2{font-size:11px}
+#meeting.fullscreen-mode .roster-history-toggle{font-size:10px;padding:4px 7px}
+#meeting.fullscreen-mode .meeting-slide-heading span{color:#087f88}
+#meeting.fullscreen-mode .meeting-slide-controls{background:rgba(255,255,255,.94);border-color:#cbdde7;box-shadow:0 5px 16px rgba(18,65,90,.10)}
+@media(max-width:900px){#meeting.fullscreen-mode .location-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#meeting.fullscreen-mode .location-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#meeting.fullscreen-mode .location-card{padding:7px}#meeting.fullscreen-mode .roster-photo{width:38px;height:46px}}
+
 </style></head>
 <body>
 <header class="app-header">
@@ -233,11 +266,11 @@ td,th{border-color:#dce5ed!important}
     <div class="field"><label>ID Card</label><input id="empCard" required placeholder="Nomor ID Card"></div>
     <div class="field"><label>Shift</label><select id="empShift"><option>A</option><option>B</option><option>C</option></select></div>
     <div class="field"><label>Jabatan</label><input id="empRole" placeholder="Contoh: Inspector"></div>
-    <div class="field"><label>Lokasi tugas</label><select id="empLocation"><option value="">Pilih lokasi</option><option>K1</option><option>K2</option><option>PENANGGUNG JAWAB</option><option>K3</option><option>G7</option><option>G9</option><option>G6</option><option>3F</option><option>Q1</option></select></div>
+    <div class="field"><label>Lokasi tugas</label><select id="empLocation"><option value="">Pilih lokasi</option><option>PENANGGUNG JAWAB</option><option>K1</option><option>K2</option><option>K3</option><option>G6</option><option>G7</option><option>G8</option><option>G9</option><option>Q1</option><option>3F</option></select></div>
     <div class="field"><label>Foto karyawan</label><input id="empPhoto" type="file" accept="image/*"><small class="note">Foto akan tampil di atas nama karyawan.</small></div>
     <div class="field"><label>Pratinjau foto</label><img id="empPhotoPreview" alt="Pratinjau foto karyawan"></div>
    </div><div class="toolbar" style="margin-top:12px"><button class="btn" type="submit">Simpan karyawan</button><button class="btn secondary" type="button" id="cancelEmp">Bersihkan</button><button class="btn secondary" type="button" id="employeeTemplate">Unduh katalog Excel</button><label class="pick" for="employeeImport">Impor Excel / CSV</label><input id="employeeImport" type="file" accept=".csv,.xlsx,.xls"></div>
-   <div class="note">Impor mendukung foto yang tertanam di sel Excel melalui DISPIMG, serta tautan foto langsung. Kolom: Nama Karyawan, ID Card, Shift (A/B/C), Jabatan, Lokasi (K1/K2/PENANGGUNG JAWAB/K3/G7/G9/G6/3F/Q1), Foto Karyawan.</div>
+   <div class="note">Impor mendukung foto yang tertanam di sel Excel melalui DISPIMG, serta tautan foto langsung. Kolom: Nama Karyawan, ID Card, Shift (A/B/C), Jabatan, Lokasi (PENANGGUNG JAWAB/K1/K2/K3/G6/G7/G8/G9/Q1/3F), Foto Karyawan.</div>
   </form>
  </div>
  <div class="panel"><div class="sectionhead"><h2>Daftar Karyawan</h2><input id="empSearch" placeholder="Cari nama / ID Card / jabatan / lokasi"></div><div class="tablewrap" id="employeeTable"></div></div>
@@ -670,7 +703,7 @@ $('employeeImport').onchange=async e=>{
    let photoCell=pick(r,['Foto Karyawan','Foto URL','URL Foto','Foto','Photo URL','Photo','Image URL']);
    let photo=photoFromExcelCell(photoCell,photoMap);
    if(!name||!card||!['A','B','C'].includes(shift)){skipped++;continue}
-   if(location&&!['K1','K2','PENANGGUNG JAWAB','K3','G7','G9','G6','3F','Q1'].includes(location))location='';
+   if(location&&!['PENANGGUNG JAWAB','K1','K2','K3','G6','G7','G8','G9','Q1','3F'].includes(location))location='';
    const existing=employees.find(x=>String(x.card).trim()===String(card).trim());
    if(!photo&&existing?.photo)photo=existing.photo;
    const obj={id:existing?.id||Date.now()+Math.floor(Math.random()*100000),name:String(name).trim(),card:String(card).trim(),shift,role:String(role).trim(),location,photo};
@@ -690,7 +723,7 @@ $('chooseFolder').onclick=chooseFolder;$('scanFolder').onclick=scanFolder;
 $('autoToggle').onclick=()=>{if(scanTimer){clearInterval(scanTimer);scanTimer=null;$('autoToggle').textContent='Aktifkan pemeriksaan 2 jam';$('folderStatus').textContent='Pemeriksaan berkala dihentikan.'}else{scanTimer=setInterval(scanFolder,2*60*60*1000);$('autoToggle').textContent='Hentikan pemeriksaan otomatis';$('folderStatus').textContent='Pemeriksaan otomatis aktif setiap 2 jam selama halaman terbuka.'}};
 $('exportBtn').onclick=()=>{let rows=[];IND.forEach((it,i)=>shifts.forEach(s=>{let o=boardData[i+'-'+s]||{};rows.push({Indikator:it.name,Shift:s,Target:it.standard,Satuan:it.unit,Sep:o.months?.[0],Okt:o.months?.[1],Nov:o.months?.[2],'Bulan ini':o.month,M1:o.weeks?.[0],M2:o.weeks?.[1],M3:o.weeks?.[2],M4:o.weeks?.[3],Tren:o.trend,Alasan:o.reason})}));let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Papan T1');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(employees),'Karyawan');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(manual),'Input Manual');XLSX.writeFile(wb,'Laporan_Dashboard_T1_GP.xlsx')};
 
-const WORK_LOCATIONS=['K1','K2','PENANGGUNG JAWAB','K3','G7','G9','G6','3F','Q1'];
+const WORK_LOCATIONS=['PENANGGUNG JAWAB','K1','K2','K3','G6','G7','G8','G9','Q1','3F'];
 $('employeeTemplate').onclick=()=>{
  const rows=[['Nama Karyawan','ID Card','Shift','Jabatan','Lokasi','Foto URL (opsional)'],['Contoh Nama','ID001','A','Inspector','K1',''],['Contoh Nama 2','ID002','B','Inspector','PENANGGUNG JAWAB','']];
  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);
