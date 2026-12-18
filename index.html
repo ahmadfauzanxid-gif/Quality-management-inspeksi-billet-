@@ -160,6 +160,59 @@ td,th{border-color:#dce5ed!important}
 @media(max-width:900px){#meeting .meeting-charts{grid-template-columns:repeat(3,minmax(0,1fr))}#meeting .location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#meeting .meeting-charts{grid-template-columns:1fr}#meeting .location-grid{grid-template-columns:1fr}}
 
+
+/* === RAPAT T1: colorful location responsibility and presentation polish === */
+#meeting.fullscreen-mode{padding:clamp(16px,2.2vw,34px);background:radial-gradient(circle at 8% 0%,rgba(18,164,181,.13),transparent 28%),radial-gradient(circle at 95% 10%,rgba(23,105,170,.14),transparent 30%),linear-gradient(145deg,#edf4fa 0%,#f7f9fc 48%,#edf6f3 100%)}
+#meeting.fullscreen-mode>.panel:first-child{background:linear-gradient(112deg,#102b46 0%,#1769aa 58%,#12a4b5 100%);border:0;color:#fff;box-shadow:0 16px 38px rgba(16,43,70,.2);padding:clamp(20px,3vw,36px);border-radius:20px}
+#meeting.fullscreen-mode>.panel:first-child h2{color:#fff!important;font-size:clamp(20px,2.1vw,30px)!important;letter-spacing:.3px}
+#meeting.fullscreen-mode>.panel:first-child .note{color:rgba(255,255,255,.82)}
+#meeting.fullscreen-mode>.panel:first-child .btn.secondary{background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.3)}
+#meeting.fullscreen-mode>.cards{gap:16px;margin-top:18px}
+#meeting.fullscreen-mode>.cards .card{border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 26px rgba(16,43,70,.08);border-radius:17px;background:rgba(255,255,255,.94)}
+#meeting.fullscreen-mode .meeting-chart-section{border-top:5px solid #2582b5;background:linear-gradient(135deg,#fff 0%,#f2f8fd 100%)}
+#meeting.fullscreen-mode .meeting-roster-section{border-top:5px solid #15966c;background:linear-gradient(135deg,#fff 0%,#f1faf6 100%)}
+#meeting .location-card{padding:15px;background:linear-gradient(160deg,#fff 0%,#fbfdff 100%);border:1px solid #d5e2ed;box-shadow:0 8px 22px rgba(16,43,70,.055);transition:transform .2s ease,box-shadow .2s ease}
+#meeting .location-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(16,43,70,.11)}
+#meeting .location-title{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #e0eaf2;padding-bottom:9px;margin-bottom:11px}
+#meeting .location-title h3{border:0;padding:0;margin:0}
+#meeting .location-status{font-size:9px;letter-spacing:.8px;font-weight:800;color:#087b59;background:#e2f5ed;border-radius:20px;padding:4px 8px}
+#meeting .location-manager{border-radius:12px;padding:11px;margin:0 0 12px;background:linear-gradient(120deg,#eaf5ff,#edf9f6);border:1px solid #d7e9ef}
+#meeting .manager-label{display:flex;align-items:center;gap:8px;color:#17496b}
+#meeting .manager-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#d5eafa;color:#1769aa;font-size:15px}
+#meeting .manager-label strong{display:block;font-size:12px}
+#meeting .manager-label small{display:block;font-size:10px;color:#6b7e8f;margin-top:2px}
+#meeting .manager-current{display:flex;flex-direction:column;gap:2px;margin:9px 0;font-size:12px;color:#36536c}
+#meeting .manager-current b{font-size:14px;color:#102b46}
+#meeting .manager-current .manager-unset{color:#9a6415;font-style:italic}
+#meeting .manager-edit{display:flex;gap:7px;align-items:center}
+#meeting .manager-edit select{min-width:0;flex:1;padding:8px 9px;border:1px solid #cbdbe7;border-radius:8px;background:#fff;color:#24445e;font-size:11px}
+#meeting .manager-save{background:linear-gradient(120deg,#1769aa,#168b83);border:0;color:#fff;white-space:nowrap}
+#meeting .location-card.manager-saved{outline:3px solid rgba(22,132,91,.2)}
+#meeting .roster-shift{background:#fff;border:1px solid #edf1f5;border-radius:10px;padding:8px 10px;margin-top:9px}
+#meeting .roster-shift h4{display:flex;align-items:center;gap:7px;margin:2px 0 4px}
+#meeting .person{padding:9px 0}
+#meeting.fullscreen-mode .meeting-section{box-shadow:0 14px 34px rgba(16,43,70,.075);border-radius:20px}
+@keyframes meetingFadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#meeting.fullscreen-mode .meeting-section,#meeting.fullscreen-mode .location-card{animation:meetingFadeUp .45s ease both}
+#meeting.fullscreen-mode .location-card:nth-child(2){animation-delay:.04s}
+#meeting.fullscreen-mode .location-card:nth-child(3){animation-delay:.08s}
+#meeting.fullscreen-mode .location-card:nth-child(4){animation-delay:.12s}
+@media(max-width:650px){#meeting .manager-edit{flex-direction:column;align-items:stretch}#meeting .manager-save{width:100%}}
+@media(prefers-reduced-motion:reduce){#meeting.fullscreen-mode .meeting-section,#meeting.fullscreen-mode .location-card{animation:none}#meeting .location-card{transition:none}}
+
+.shift-control{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:16px;margin:0 0 16px;border:1px solid #cfe2ee;border-radius:15px;background:linear-gradient(120deg,#eaf5ff,#effaf6)}
+.shift-control-kicker{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#287caa}.shift-current{display:flex;align-items:center;gap:10px;margin:5px 0 10px}.shift-current strong{font-size:26px;color:#102b46}.shift-clock{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:11px;color:#607589}.shift-clock b{color:#173c59}.shift-control-actions{padding:10px 12px;border:1px solid #d6e6ed;border-radius:12px;background:rgba(255,255,255,.78)}.shift-control-actions>label{display:block;font-size:12px;font-weight:800;color:#17496b;margin-bottom:7px}.shift-control-actions select{min-width:100px}.shift-control-actions small{display:block;margin-top:7px;color:#68788a;font-size:10px;line-height:1.5}.shift-history-section{border-top:5px solid #8b6cc7!important;background:linear-gradient(145deg,#fff,#faf8ff)}.shift-history-section .meeting-section-kicker{color:#7955b5}
+@media(max-width:650px){.shift-control{grid-template-columns:1fr}.shift-current strong{font-size:23px}.shift-clock{flex-direction:column;gap:4px}}
+
+
+
+/* Shift PIC selector in employee form */
+#employeeForm #empShiftLead{border:1px solid #b8d5e8;background:linear-gradient(120deg,#f2f9ff,#f2fbf8);font-weight:600;color:#17496b}
+#employeeForm .field:has(#empShiftLead){padding:10px;border:1px solid #d8e8f1;border-radius:12px;background:#f7fbfe}
+#meeting .shift-lead-chip{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:7px 9px;margin-top:7px;border-radius:9px;background:rgba(255,255,255,.8);font-size:11px}
+#meeting .shift-lead-chip span{color:#63798d}
+#meeting .shift-lead-chip strong{color:#155b83;text-align:right}
+
 </style></head>
 <body>
 <header class="app-header">
@@ -214,7 +267,7 @@ td,th{border-color:#dce5ed!important}
     <div class="field"><label>ID Card</label><input id="empCard" required placeholder="Nomor ID Card"></div>
     <div class="field"><label>Shift</label><select id="empShift"><option>A</option><option>B</option><option>C</option></select></div>
     <div class="field"><label>Jabatan</label><input id="empRole" placeholder="Contoh: Inspector"></div>
-    <div class="field"><label>Lokasi tugas</label><select id="empLocation"><option value="">Pilih lokasi</option><option>K1</option><option>K2</option><option>K3</option><option>G7</option><option>G9</option><option>G6</option><option>3F</option><option>Q1</option></select></div>
+    <div class="field"><label>Lokasi tugas</label><select id="empLocation"><option value="">Pilih lokasi</option><option>K1</option><option>K2</option><option>K3</option><option>G7</option><option>G9</option><option>G6</option><option>3F</option><option>Q1</option></select></div>\n    <div class="field"><label>Penanggung jawab shift</label><select id="empShiftLead"><option value="">Pilih penanggung jawab shift</option></select><small class="note">Pilih nama dari katalog sesuai lokasi dan shift yang dipilih.</small></div>
     <div class="field"><label>Foto karyawan</label><input id="empPhoto" type="file" accept="image/*"><small class="note">Foto akan tampil di atas nama karyawan.</small></div>
     <div class="field"><label>Pratinjau foto</label><img id="empPhotoPreview" alt="Pratinjau foto karyawan"></div>
    </div><div class="toolbar" style="margin-top:12px"><button class="btn" type="submit">Simpan karyawan</button><button class="btn secondary" type="button" id="cancelEmp">Bersihkan</button><button class="btn secondary" type="button" id="employeeTemplate">Unduh katalog Excel</button><label class="pick" for="employeeImport">Impor Excel / CSV</label><input id="employeeImport" type="file" accept=".csv,.xlsx,.xls"></div>
@@ -263,7 +316,15 @@ td,th{border-color:#dce5ed!important}
   <div class="card"><div class="k">Karyawan terdaftar</div><div class="v" id="meetEmployees">0</div><div class="k">Daftar personel aktif</div></div>
  </div>
  <section class="panel meeting-section meeting-chart-section"><div class="meeting-section-heading"><span class="meeting-section-kicker">KINERJA OPERASIONAL</span><h2>Grafik Lingkaran Pencapaian per Shift</h2><p>Ringkasan indikator harian untuk Shift A, B, dan C.</p></div><div class="meeting-charts" id="meetingCharts"></div></section>
- <section class="panel meeting-section meeting-roster-section"><div class="sectionhead"><div class="meeting-section-heading"><span class="meeting-section-kicker">PERSONEL BERTUGAS</span><h2>Penempatan Karyawan per Lokasi</h2><p>Hanya lokasi dan shift yang memiliki karyawan bertugas yang ditampilkan.</p></div><span class="pill" id="meetingDate"></span></div><div class="location-grid" id="locationRoster"></div></section>
+ <section class="panel meeting-section meeting-roster-section">
+  <div class="sectionhead"><div class="meeting-section-heading"><span class="meeting-section-kicker">PERSONEL BERTUGAS</span><h2>Penempatan Karyawan per Lokasi</h2><p>Menampilkan personel pada shift yang sedang aktif. Aktifkan shift berikutnya sebelum briefing dimulai.</p></div><span class="pill" id="meetingDate"></span></div>
+  <div class="shift-control" id="shiftControl">
+   <div class="shift-control-main"><span class="shift-control-kicker">SHIFT BERJALAN</span><div class="shift-current"><strong id="activeShiftLabel">SHIFT A</strong><span class="pill" id="activeShiftStatus">AKTIF</span></div><div class="shift-clock"><span>Mulai: <b id="activeShiftStarted">—</b></span><span>Berakhir otomatis: <b id="activeShiftEnds">—</b></span><span>Sisa waktu: <b id="activeShiftRemaining">—</b></span></div></div>
+   <div class="shift-control-actions"><label for="nextShiftSelect">Persiapan briefing / shift berikutnya</label><div class="toolbar"><select id="nextShiftSelect"><option value="A">Shift A</option><option value="B">Shift B</option><option value="C">Shift C</option></select><button class="btn" id="activateShiftBtn" type="button">Aktifkan shift</button></div><small>Anda dapat mengaktifkan shift lebih awal sebelum briefing. Jika tidak diubah manual, sistem berganti otomatis setiap 8 jam.</small></div>
+  </div>
+  <div class="location-grid" id="locationRoster"></div>
+ </section>
+ <section class="panel meeting-section shift-history-section"><div class="sectionhead"><div class="meeting-section-heading"><span class="meeting-section-kicker">CATATAN PERGANTIAN</span><h2>Riwayat Pergantian Shift</h2><p>Arsip personel dan penanggung jawab pada saat shift diserahterimakan.</p></div><button class="btn secondary small" id="exportShiftHistory" type="button">Ekspor riwayat Excel</button></div><div class="tablewrap" id="shiftHistoryTable"></div></section>
 </section>
 
 <section id="files" class="page">
@@ -281,7 +342,9 @@ td,th{border-color:#dce5ed!important}
   <h2 style="font-size:16px;margin-top:0">Panduan Penggunaan</h2>
   <ol class="note">
    <li>Impor kedua file Excel melalui tombol di Dashboard.</li>
-   <li>Tambahkan nama karyawan, ID Card, shift, dan jabatan di Data Karyawan.</li>
+   <li>Tambahkan nama karyawan, ID Card, shift, jabatan, lokasi, dan penanggung jawab shift di Data Karyawan.</li>
+   <li>Di Mode Rapat T1, pilih dan aktifkan shift berikutnya sebelum briefing. Jika tidak diaktifkan manual, sistem berganti otomatis setelah 8 jam sejak shift aktif dimulai.</li>
+   <li>Setiap pergantian menyimpan tanggal, jam, shift asal/tujuan, nama personel, lokasi, dan penanggung jawab. Riwayat dapat diekspor ke Excel.</li>
    <li>Catat pelanggaran dan pelaporan tepat waktu melalui Input Manual.</li>
    <li>Untuk pembacaan folder otomatis, pilih folder Excel di bagian ini.</li>
    <li>Jika Excel diganti atau diperbarui, aplikasi membaca ulang saat pemeriksaan berikutnya. Anda juga dapat menekan Periksa folder sekarang.</li>
@@ -301,7 +364,8 @@ const IND=[
  {name:'Ekspor',target:75,standard:'>75',unit:'Batang'},
  {name:'Billet Balok',target:280,standard:'>280',unit:'Batang'}
 ];
-const shifts=['A','B','C'];let db,boardData={},boardMeta={days:[10,11,12,13,14,15,16],months:['Sep','Okt','Nov','Desember'],weeks:['M1','M2','M3','M4']},employees=[],manual=[],folderHandle=null,scanTimer=null,charts={};
+const shifts=['A','B','C'];let db,boardData={},boardMeta={days:[10,11,12,13,14,15,16],months:['Sep','Okt','Nov','Desember'],weeks:['M1','M2','M3','M4']},employees=[],manual=[],locationManagers={},folderHandle=null,scanTimer=null,charts={},activeShift='A',activeShiftStartedAt=null,shiftHistory=[],activeShiftState=null,shiftClockTimer=null;
+const SHIFT_DURATION_MS=8*60*60*1000;
 const $=id=>document.getElementById(id);
 const today=()=>new Date().toISOString().slice(0,10);
 $('mDate').value=today();
@@ -310,7 +374,7 @@ function store(name,mode='readonly'){return db.transaction(name,mode).objectStor
 function req(q){return new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 async function saveKV(key,value){await req(store('kv','readwrite').put({key,value}))}
 async function getKV(key){return (await req(store('kv').get(key)))?.value}
-async function loadDB(){db=await openDB();employees=await req(store('employees').getAll());manual=await req(store('manual').getAll());boardData=await getKV('boardData')||{};boardMeta=await getKV('boardMeta')||boardMeta;renderAll()}
+async function loadDB(){db=await openDB();employees=await req(store('employees').getAll());manual=await req(store('manual').getAll());boardData=await getKV('boardData')||{};boardMeta=await getKV('boardMeta')||boardMeta;locationManagers=await getKV('locationManagers')||{};activeShiftState=await getKV('activeShiftState')||null;shiftHistory=await getKV('shiftHistory')||[];if(activeShiftState){activeShift=activeShiftState.shift||'A';activeShiftStartedAt=Number(activeShiftState.startedAt)||Date.now()}else{activeShift='A';activeShiftStartedAt=Date.now();activeShiftState={shift:activeShift,startedAt:activeShiftStartedAt};await saveKV('activeShiftState',activeShiftState)}renderAll()}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function norm(v){return String(v??'').toLowerCase().replace(/\s+/g,' ').trim()}
 function pct(v){if(v==null||v==='')return '—';let n=Number(v);return (Math.abs(n)<=1?n*100:n).toFixed(2)+'%'}
@@ -446,6 +510,18 @@ function applyEmployeeCatalogMatch(){
  $('empPhoto').value='';
  return true;
 }
+
+function shiftLeadKey(loc,sh){return String(loc||'')+'|'+String(sh||'')}
+function refreshShiftLeadOptions(selected){
+ const sel=$('empShiftLead');if(!sel)return;
+ const loc=$('empLocation').value,sh=$('empShift').value,key=shiftLeadKey(loc,sh);
+ const current=selected!==undefined?String(selected||''):String(locationManagers[key]||'');
+ const candidates=employees.filter(e=>(e.location||'')===loc&&String(e.shift)===String(sh));
+ sel.innerHTML='<option value="">Pilih penanggung jawab shift</option>'+candidates.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+' • '+esc(e.role||'Jabatan belum diisi')+'</option>').join('');
+ sel.value=candidates.some(e=>String(e.id)===current)?current:'';
+}
+$('empLocation').addEventListener('change',()=>refreshShiftLeadOptions());
+$('empShift').addEventListener('change',()=>refreshShiftLeadOptions());
 $('empName').addEventListener('input',()=>{
  const q=norm($('empName').value);
  if(!q){$('employeeId').value='';return}
@@ -469,6 +545,9 @@ $('employeeForm').onsubmit=async e=>{
  const picked=$('empPhoto').files[0];
  const photo=picked?await readImageFile(picked):(old?.photo||'');
  const obj={id,name:typedName,card:$('empCard').value.trim(),shift:$('empShift').value,role:$('empRole').value.trim(),location:$('empLocation').value,photo};
+ const leadKey=shiftLeadKey(obj.location,obj.shift),leadId=$('empShiftLead').value;
+ if(leadId)locationManagers[leadKey]=leadId;else delete locationManagers[leadKey];
+ await saveKV('locationManagers',locationManagers);
  await req(store('employees','readwrite').put(obj));
  employees=await req(store('employees').getAll());
  fillEmployeeCatalog();clearEmp();renderAll();
@@ -476,7 +555,7 @@ $('employeeForm').onsubmit=async e=>{
 window.editEmployee=id=>{
  const e=employees.find(x=>x.id===id);if(!e)return;
  $('employeeId').value=e.id;$('empName').value=e.name;$('empCard').value=e.card;$('empShift').value=e.shift;$('empRole').value=e.role;$('empLocation').value=e.location||'';
- $('empPhotoPreview').src=e.photo||employeePlaceholder();$('empPhoto').value='';window.scrollTo(0,0);
+ $('empPhotoPreview').src=e.photo||employeePlaceholder();$('empPhoto').value='';refreshShiftLeadOptions();window.scrollTo(0,0);
 };
 window.deleteEmployee=async id=>{if(!confirm('Hapus data karyawan ini?'))return;await req(store('employees','readwrite').delete(id));employees=await req(store('employees').getAll());renderAll()};
 $('cancelEmp').onclick=clearEmp;$('empSearch').oninput=renderEmployees;
@@ -595,12 +674,64 @@ $('employeeTemplate').onclick=()=>{
  XLSX.utils.book_append_sheet(wb,ws,'Data Karyawan');XLSX.writeFile(wb,'Katalog_Import_Karyawan_T1.xlsx');
 };
 let meetingCharts={};
+function nextShiftName(sh){return shifts[(shifts.indexOf(sh)+1)%shifts.length]||'A'}
+function dateTimeLabel(value){return new Date(value).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}
+function snapshotActiveShift(toShift,changedAt,reason){
+ const people=employees.filter(e=>String(e.shift)===String(activeShift)).map(e=>({
+  id:e.id,name:e.name,card:e.card||'',role:e.role||'',location:e.location||'',photo:e.photo||'',
+  isLead:String(locationManagers[shiftLeadKey(e.location,activeShift)]||'')===String(e.id)
+ }));
+ shiftHistory.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,8),fromShift:activeShift,toShift,changedAt,reason,people});
+ if(shiftHistory.length>500)shiftHistory=shiftHistory.slice(0,500);
+}
+async function activateShift(nextShift,reason='manual'){
+ nextShift=String(nextShift||'').toUpperCase();if(!shifts.includes(nextShift)||nextShift===activeShift)return false;
+ const changedAt=Date.now();snapshotActiveShift(nextShift,changedAt,reason);
+ activeShift=nextShift;activeShiftStartedAt=changedAt;activeShiftState={shift:activeShift,startedAt:activeShiftStartedAt};
+ await saveKV('activeShiftState',activeShiftState);await saveKV('shiftHistory',shiftHistory);
+ renderMeeting();return true;
+}
+async function checkAutomaticShift(){
+ if(!activeShiftStartedAt)return;
+ const now=Date.now();
+ if(now-activeShiftStartedAt>=SHIFT_DURATION_MS){
+  // Jika aplikasi sempat tertutup, catat pergantian sesuai interval 8 jam yang terlewati.
+  let guard=0;
+  while(now-activeShiftStartedAt>=SHIFT_DURATION_MS&&guard<6){
+   const transitionAt=activeShiftStartedAt+SHIFT_DURATION_MS;
+   const next=nextShiftName(activeShift);snapshotActiveShift(next,transitionAt,'otomatis 8 jam');
+   activeShift=next;activeShiftStartedAt=transitionAt;guard++;
+  }
+  activeShiftState={shift:activeShift,startedAt:activeShiftStartedAt};
+  await saveKV('activeShiftState',activeShiftState);await saveKV('shiftHistory',shiftHistory);renderMeeting();
+ }else updateShiftClock();
+}
+function updateShiftClock(){
+ const started=$('activeShiftStarted'),ends=$('activeShiftEnds'),remaining=$('activeShiftRemaining');if(!started)return;
+ const end=activeShiftStartedAt+SHIFT_DURATION_MS,left=Math.max(0,end-Date.now());
+ $('activeShiftLabel').textContent='SHIFT '+activeShift;
+ $('activeShiftStatus').textContent='AKTIF';
+ started.textContent=dateTimeLabel(activeShiftStartedAt);ends.textContent=dateTimeLabel(end);
+ const hh=Math.floor(left/3600000),mm=Math.floor((left%3600000)/60000),ss=Math.floor((left%60000)/1000);
+ remaining.textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+ if($('nextShiftSelect'))$('nextShiftSelect').value=nextShiftName(activeShift);
+}
+function renderShiftHistory(){
+ const el=$('shiftHistoryTable');if(!el)return;
+ if(!shiftHistory.length){el.innerHTML='<div class="roster-empty">Belum ada riwayat pergantian shift. Riwayat akan tercatat saat shift berikutnya diaktifkan.</div>';return}
+ el.innerHTML='<table style="min-width:780px"><thead><tr><th>Tanggal & Jam</th><th>Pergantian</th><th>Jenis</th><th>Personel shift sebelumnya</th><th>Penanggung jawab</th><th>Jumlah</th></tr></thead><tbody>'+shiftHistory.map(h=>{
+  const names=(h.people||[]).map(p=>esc(p.name)+(p.location?' ('+esc(p.location)+')':'')).join('<br>')||'—';
+  const leads=(h.people||[]).filter(p=>p.isLead).map(p=>esc(p.name)).join(', ')||'Belum ditentukan';
+  return '<tr><td>'+esc(dateTimeLabel(h.changedAt))+'</td><td><b>Shift '+esc(h.fromShift)+' → '+esc(h.toShift)+'</b></td><td>'+((h.reason||'manual').includes('otomatis')?'Otomatis':'Diaktifkan sebelum briefing')+'</td><td style="text-align:left;white-space:normal">'+names+'</td><td>'+leads+'</td><td>'+((h.people||[]).length)+' orang</td></tr>';
+ }).join('')+'</tbody></table>';
+}
 function renderMeeting(){
  if(!$('meetingCharts'))return;
  const availableTotal=IND.reduce((sum,it,i)=>sum+shifts.filter(sh=>hasIndicatorValue(boardData[i+'-'+sh]?.month)).length,0);
  $('meetAvailable').textContent=availableTotal+'/18';
- $('meetEmployees').textContent=employees.length;
+ $('meetEmployees').textContent=employees.filter(e=>String(e.shift)===String(activeShift)).length;
  $('meetingDate').textContent=new Date().toLocaleDateString('id-ID',{dateStyle:'full'});
+ updateShiftClock();renderShiftHistory();
  Object.values(meetingCharts).forEach(c=>c.destroy());meetingCharts={};
  $('meetingCharts').innerHTML=shifts.map(sh=>'<div class="meeting-chart"><h3>Shift '+sh+'</h3><canvas id="meetingPie'+sh+'"></canvas><div class="shift-values">'+IND.map((it,i)=>{const v=latestDailyValue(i,sh);return '<div class="shift-value"><span>'+esc(it.name)+'</span><strong>'+esc(fmt(v,i))+(v==null?'':' '+(it.unit==='Persen'?'':it.unit))+'</strong></div>'}).join('')+'</div></div>').join('');
  shifts.forEach(sh=>{
@@ -608,19 +739,22 @@ function renderMeeting(){
   const centerText={id:'meetCenter'+sh,afterDraw(chart){const a=chart.chartArea;if(!a)return;const ctx=chart.ctx;ctx.save();ctx.font='bold 22px Arial';ctx.fillStyle='#102b46';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(available+'/6',(a.left+a.right)/2,(a.top+a.bottom)/2);ctx.restore()}};
   meetingCharts[sh]=new Chart($('meetingPie'+sh),{type:'doughnut',data:{labels:['Data tersedia','Data belum tersedia'],datasets:[{data:[available,6-available],backgroundColor:['#287caa','#e5eaf0'],borderWidth:1}]},options:{responsive:true,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+' indikator'}}}},plugins:[centerText]});
  });
+ const activePeople=employees.filter(e=>String(e.shift)===String(activeShift));
  const rosterHtml=WORK_LOCATIONS.map(loc=>{
-  const group=employees.filter(e=>(e.location||'')===loc);
-  // Sembunyikan seluruh kartu lokasi jika tidak ada personel aktif di lokasi tersebut.
+  const group=activePeople.filter(e=>(e.location||'')===loc);
   if(!group.length)return '';
-  const activeShifts=shifts.map(sh=>{
-   const people=group.filter(e=>e.shift===sh);
-   if(!people.length)return '';
-   return '<div class="roster-shift"><h4>SHIFT '+sh+' <span class="pill">'+people.length+' orang</span></h4>'+people.map(e=>'<div class="person"><img class="roster-photo" src="'+esc(e.photo||employeePlaceholder())+'" alt="Foto '+esc(e.name)+'"><div><strong>'+esc(e.name)+'</strong><span>'+esc(e.role||'Jabatan belum diisi')+'<br>ID Card: '+esc(e.card)+'</span></div></div>').join('')+'</div>';
-  }).join('');
-  return '<div class="location-card"><h3>Lokasi '+loc+' <span class="pill">'+group.length+' orang</span></h3>'+activeShifts+'</div>';
+  const leadId=locationManagers[shiftLeadKey(loc,activeShift)]||'';
+  const lead=group.find(e=>String(e.id)===String(leadId));
+  const leadPanel='<div class="location-manager"><div class="manager-label"><span class="manager-icon">★</span><div><strong>Penanggung Jawab Shift '+activeShift+'</strong><small>Penanggung jawab lokasi</small></div></div><div class="manager-current"><b class="'+(lead?'':'manager-unset')+'">'+(lead?esc(lead.name):'Belum dipilih')+'</b><span>'+(lead?esc(lead.role||'Jabatan belum diisi'):'Pilih penanggung jawab melalui Data Karyawan.')+'</span></div></div>';
+  const peopleHtml=group.map(e=>'<div class="person"><img class="roster-photo" src="'+esc(e.photo||employeePlaceholder())+'" alt="Foto '+esc(e.name)+'"><div><strong>'+esc(e.name)+(String(e.id)===String(leadId)?' ★':'')+'</strong><span>'+esc(e.role||'Jabatan belum diisi')+'<br>ID Card: '+esc(e.card)+'</span></div></div>').join('');
+  return '<div class="location-card"><div class="location-title"><h3>Lokasi '+loc+' <span class="pill">'+group.length+' orang</span></h3><span class="location-status">SHIFT '+activeShift+'</span></div>'+leadPanel+'<div class="roster-shift"><h4>PERSONEL BERTUGAS <span class="pill">'+group.length+' orang</span></h4>'+peopleHtml+'</div></div>';
  }).join('');
- $('locationRoster').innerHTML=rosterHtml||'<div class="roster-empty">Belum ada karyawan yang dijadwalkan bertugas.</div>';
+ $('locationRoster').innerHTML=rosterHtml||'<div class="roster-empty">Belum ada karyawan Shift '+activeShift+' yang dijadwalkan bertugas.</div>';
 }
+window.saveLocationManager=async function(loc,sh,id){locationManagers[shiftLeadKey(loc,sh)]=String(id||'');await saveKV('locationManagers',locationManagers);renderMeeting();};
+$('activateShiftBtn').onclick=async()=>{const next=$('nextShiftSelect').value;if(next===activeShift){alert('Shift '+activeShift+' sudah aktif. Pilih shift berikutnya untuk pergantian.');return}if(!confirm('Aktifkan Shift '+next+' sekarang? Personel Shift '+activeShift+' akan diarsipkan ke riwayat.'))return;await activateShift(next,'manual sebelum briefing')};
+$('exportShiftHistory').onclick=()=>{if(!shiftHistory.length){alert('Belum ada riwayat pergantian shift.');return}const rows=shiftHistory.flatMap(h=>(h.people||[]).length?(h.people||[]).map(p=>({'Tanggal & Jam':dateTimeLabel(h.changedAt),'Dari Shift':h.fromShift,'Ke Shift':h.toShift,'Jenis':h.reason,'Nama Karyawan':p.name,'ID Card':p.card,'Jabatan':p.role,'Lokasi':p.location,'Penanggung Jawab':p.isLead?'Ya':'Tidak'})):[{'Tanggal & Jam':dateTimeLabel(h.changedAt),'Dari Shift':h.fromShift,'Ke Shift':h.toShift,'Jenis':h.reason}]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Riwayat Shift');XLSX.writeFile(wb,'Riwayat_Pergantian_Shift_T1.xlsx')};
+if(!shiftClockTimer)shiftClockTimer=setInterval(checkAutomaticShift,30000);
 $('meetingFullscreen').onclick=async()=>{const el=$('meeting');try{if(!document.fullscreenElement){await el.requestFullscreen();el.classList.add('fullscreen-mode')}else await document.exitFullscreen()}catch(e){el.classList.toggle('fullscreen-mode')}};
 $('meetingExit').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();$('meeting').classList.remove('fullscreen-mode');document.querySelector('nav button[data-page="dashboard"]').click()};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('meeting')?.classList.remove('fullscreen-mode')});
