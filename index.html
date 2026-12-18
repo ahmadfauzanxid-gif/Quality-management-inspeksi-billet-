@@ -128,6 +128,16 @@ td,th{border-color:#dce5ed!important}
  .brand-mark{width:160px;height:104px;flex-basis:160px}
 }
 
+
+@media(max-width:600px){
+ #employeeForm .formgrid{grid-template-columns:minmax(0,1fr)!important}
+ #employeeForm .field{min-width:0;width:100%}
+ #employeeForm .field input:not([type=file]),#employeeForm .field select{width:100%;min-width:0}
+ #empPhotoPreview{width:132px;height:156px;object-fit:cover}
+ #employeeForm .toolbar{display:flex;flex-wrap:wrap}
+ #employeeForm .toolbar>*{max-width:100%}
+}
+
 </style></head>
 <body>
 <header class="app-header">
@@ -178,7 +188,7 @@ td,th{border-color:#dce5ed!important}
   <form id="employeeForm">
    <input type="hidden" id="employeeId">
    <div class="formgrid">
-    <div class="field"><label>Nama karyawan</label><input id="empName" required placeholder="Nama lengkap"></div>
+    <div class="field"><label>Nama karyawan</label><input id="empName" list="employeeCatalogOptions" autocomplete="off" required placeholder="Ketik nama karyawan..."><datalist id="employeeCatalogOptions"></datalist><small class="note">Ketik nama dari katalog; ID Card, shift, jabatan, lokasi, dan foto akan terisi otomatis.</small></div>
     <div class="field"><label>ID Card</label><input id="empCard" required placeholder="Nomor ID Card"></div>
     <div class="field"><label>Shift</label><select id="empShift"><option>A</option><option>B</option><option>C</option></select></div>
     <div class="field"><label>Jabatan</label><input id="empRole" placeholder="Contoh: Inspector"></div>
@@ -348,7 +358,7 @@ function renderCharts(){
  });
 }
 function renderAll(){
- renderBoard();renderCharts();
+ fillEmployeeCatalog();renderBoard();renderCharts();
  $('employeeKpi').textContent=employees.length;
  $('updatedAt').textContent='Update: '+new Date().toLocaleString('id-ID');
  let n=IND.reduce((a,it,i)=>a+shifts.filter(sh=>hasIndicatorValue(boardData[i+'-'+sh]?.month)).length,0);
@@ -377,11 +387,63 @@ function syncManualEmployee(){
 }
 $('mEmployee').addEventListener('input',syncManualEmployee);
 $('mEmployee').addEventListener('change',syncManualEmployee);
-function clearEmp(){$('employeeForm').reset();$('employeeId').value='';$('empPhotoPreview').src='';$('empPhoto').value=''} 
+function clearEmp(){$('employeeForm').reset();$('employeeId').value='';$('empPhotoPreview').removeAttribute('src');$('empPhoto').value=''} 
 function readImageFile(file){return new Promise((resolve,reject)=>{if(!file){resolve(null);return}const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
-$('empPhoto').onchange=async()=>{const f=$('empPhoto').files[0];if(!f){$('empPhotoPreview').src='';return}if(!f.type.startsWith('image/')){alert('Pilih file foto JPG, PNG, atau WebP.');$('empPhoto').value='';return}if(f.size>5*1024*1024){alert('Ukuran foto maksimal 5 MB.');$('empPhoto').value='';return}$('empPhotoPreview').src=await readImageFile(f)}
-$('employeeForm').onsubmit=async e=>{e.preventDefault();let id=Number($('employeeId').value)||Date.now(),old=employees.find(x=>x.id===id),picked=$('empPhoto').files[0],photo=picked?await readImageFile(picked):(old?.photo||'');let obj={id,name:$('empName').value.trim(),card:$('empCard').value.trim(),shift:$('empShift').value,role:$('empRole').value.trim(),location:$('empLocation').value,photo};await req(store('employees','readwrite').put(obj));employees=await req(store('employees').getAll());clearEmp();renderAll()};
-window.editEmployee=id=>{let e=employees.find(x=>x.id===id);if(!e)return;$('employeeId').value=e.id;$('empName').value=e.name;$('empCard').value=e.card;$('empShift').value=e.shift;$('empRole').value=e.role;$('empLocation').value=e.location||'';$('empPhotoPreview').src=e.photo||'';$('empPhoto').value='';window.scrollTo(0,0)};
+function findEmployeeForForm(value){
+ const q=norm(value||'');if(!q)return null;
+ const exact=employees.find(x=>norm(x.name)===q);
+ if(exact)return exact;
+ const starts=employees.filter(x=>norm(x.name).startsWith(q));
+ return starts.length===1?starts[0]:null;
+}
+function fillEmployeeCatalog(){
+ const dl=$('employeeCatalogOptions');if(!dl)return;
+ dl.innerHTML=employees.map(e=>'<option value="'+esc(e.name)+'">'+esc([e.card,e.role,'Shift '+e.shift,e.location].filter(Boolean).join(' • '))+'</option>').join('');
+}
+function applyEmployeeCatalogMatch(){
+ const e=findEmployeeForForm($('empName').value);
+ if(!e)return false;
+ $('employeeId').value=e.id;
+ $('empCard').value=e.card||'';
+ $('empShift').value=e.shift||'A';
+ $('empRole').value=e.role||'';
+ $('empLocation').value=e.location||'';
+ $('empPhotoPreview').src=e.photo||employeePlaceholder();
+ $('empPhoto').value='';
+ return true;
+}
+$('empName').addEventListener('input',()=>{
+ const q=norm($('empName').value);
+ if(!q){$('employeeId').value='';return}
+ applyEmployeeCatalogMatch();
+});
+$('empName').addEventListener('change',applyEmployeeCatalogMatch);
+$('empName').addEventListener('blur',applyEmployeeCatalogMatch);
+$('empPhoto').onchange=async()=>{
+ const f=$('empPhoto').files[0];
+ if(!f){return}
+ if(!f.type.startsWith('image/')){alert('Pilih file foto JPG, PNG, atau WebP.');$('empPhoto').value='';return}
+ if(f.size>5*1024*1024){alert('Ukuran foto maksimal 5 MB.');$('empPhoto').value='';return}
+ $('empPhotoPreview').src=await readImageFile(f);
+};
+$('employeeForm').onsubmit=async e=>{
+ e.preventDefault();
+ const typedName=$('empName').value.trim();
+ const matched=findEmployeeForForm(typedName);
+ const id=Number($('employeeId').value)||matched?.id||Date.now();
+ const old=employees.find(x=>x.id===id)||matched;
+ const picked=$('empPhoto').files[0];
+ const photo=picked?await readImageFile(picked):(old?.photo||'');
+ const obj={id,name:typedName,card:$('empCard').value.trim(),shift:$('empShift').value,role:$('empRole').value.trim(),location:$('empLocation').value,photo};
+ await req(store('employees','readwrite').put(obj));
+ employees=await req(store('employees').getAll());
+ fillEmployeeCatalog();clearEmp();renderAll();
+};
+window.editEmployee=id=>{
+ const e=employees.find(x=>x.id===id);if(!e)return;
+ $('employeeId').value=e.id;$('empName').value=e.name;$('empCard').value=e.card;$('empShift').value=e.shift;$('empRole').value=e.role;$('empLocation').value=e.location||'';
+ $('empPhotoPreview').src=e.photo||employeePlaceholder();$('empPhoto').value='';window.scrollTo(0,0);
+};
 window.deleteEmployee=async id=>{if(!confirm('Hapus data karyawan ini?'))return;await req(store('employees','readwrite').delete(id));employees=await req(store('employees').getAll());renderAll()};
 $('cancelEmp').onclick=clearEmp;$('empSearch').oninput=renderEmployees;
 $('manualForm').onsubmit=async e=>{e.preventDefault();syncManualEmployee();let matched=findEmployeeByTypedName($('mEmployee').value);let item={id:Date.now(),date:$('mDate').value,indicator:$('mIndicator').value,shift:$('mShift').value,value:Number($('mValue').value),employee:$('mEmployee').value,employeeId:matched?.id||null,card:matched?.card||'',role:matched?.role||'',location:matched?.location||'',photo:matched?.photo||'',reason:$('mReason').value};await req(store('manual','readwrite').put(item));manual=await req(store('manual').getAll());let i=IND.findIndex(x=>x.name===item.indicator),o=boardData[i+'-'+item.shift]||{};o.month=item.value;o.reason=item.reason;o.trend='Manual';boardData[i+'-'+item.shift]=o;await saveKV('boardData',boardData);$('manualForm').reset();$('mDate').value=today();renderAll()};
@@ -403,7 +465,7 @@ $('employeeImport').onchange=async e=>{
    let shift=String(pick(r,['Shift'])||'').trim().toUpperCase();
    let role=pick(r,['Jabatan','Posisi']);
    let location=String(pick(r,['Lokasi','Lokasi Tugas','Area'])||'').trim().toUpperCase();
-   let photo=String(pick(r,['Foto URL','Foto','Photo URL'])||'').trim();
+   let photo=String(pick(r,['Foto URL','URL Foto','Foto','Photo URL','Photo','Image URL','Foto Karyawan'])||'').trim();
    if(!name||!card||!['A','B','C'].includes(shift))continue;
    if(location&&!['K1','K2','K3','G7','G9','G6','3F','Q1'].includes(location))location='';
    const existing=employees.find(x=>String(x.card).trim()===String(card).trim());
