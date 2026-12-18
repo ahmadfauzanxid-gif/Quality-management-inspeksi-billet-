@@ -196,7 +196,7 @@ td,th{border-color:#dce5ed!important}
     <div class="field"><label>Foto karyawan</label><input id="empPhoto" type="file" accept="image/*"><small class="note">Foto akan tampil di atas nama karyawan.</small></div>
     <div class="field"><label>Pratinjau foto</label><img id="empPhotoPreview" alt="Pratinjau foto karyawan"></div>
    </div><div class="toolbar" style="margin-top:12px"><button class="btn" type="submit">Simpan karyawan</button><button class="btn secondary" type="button" id="cancelEmp">Bersihkan</button><button class="btn secondary" type="button" id="employeeTemplate">Unduh katalog Excel</button><label class="pick" for="employeeImport">Impor Excel / CSV</label><input id="employeeImport" type="file" accept=".csv,.xlsx,.xls"></div>
-   <div class="note">Format katalog: Nama Karyawan, ID Card, Shift (A/B/C), Jabatan, Lokasi (K1/K2/K3/G7/G9/G6/3F/Q1). Isi satu karyawan per baris.</div>
+   <div class="note">Impor mendukung foto yang tertanam di sel Excel melalui DISPIMG, serta tautan foto langsung. Kolom: Nama Karyawan, ID Card, Shift (A/B/C), Jabatan, Lokasi (K1/K2/K3/G7/G9/G6/3F/Q1), Foto Karyawan.</div>
   </form>
  </div>
  <div class="panel"><div class="sectionhead"><h2>Daftar Karyawan</h2><input id="empSearch" placeholder="Cari nama / ID Card / jabatan / lokasi"></div><div class="tablewrap" id="employeeTable"></div></div>
@@ -296,7 +296,7 @@ function fmt(v,ind){if(v==null||v==='')return '—';if(ind===1||ind===2||ind===3
 function targetMet(i,v){if(v==null||v===''||v==='OFF')return false;v=Number(v);if([1,2,3].includes(i)&&v>1)v=v/100;return i===0?v<=0:i===1?v>=1:i===2?v>=.985:i===3?v>.45:i===4?v>75:v>280}
 function blankBoard(){let o={};IND.forEach((it,i)=>shifts.forEach(s=>o[i+'-'+s]={months:[null,null,null],month:null,weeks:[null,null,null,null],days:[null,null,null,null,null,null,null],trend:'—',reason:''}));return o}
 function setVal(i,s,field,val){boardData[i+'-'+s]??={months:[null,null,null],month:null,weeks:[],days:[],trend:'—',reason:''};boardData[i+'-'+s][field]=val}
-function workbook(file){return file.arrayBuffer().then(b=>XLSX.read(b,{type:'array',cellDates:true}))}
+function workbook(file){return file.arrayBuffer().then(b=>XLSX.read(b,{type:'array',cellDates:true,bookFiles:true}))}
 function parseT1(wb){
  let ws=wb.Sheets['T1'];if(!ws)return;
  let a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null});
@@ -452,28 +452,97 @@ window.removeManual=async id=>{await req(store('manual','readwrite').delete(id))
 $('clearManual').onclick=async()=>{if(!confirm('Hapus seluruh riwayat input manual?'))return;await req(store('manual','readwrite').clear());manual=[];renderManual()};
 $('importFiles').onchange=async e=>{await importFiles([...e.target.files]);e.target.value=''};
 $('refreshBtn').onclick=()=>{renderAll();$('status').textContent='Dashboard diperbarui dari database lokal.'};
+
+// Membaca foto yang tertanam sebagai Excel Cell Image (rumus _xlfn.DISPIMG).
+function zipEntryBytes(entry){
+ if(!entry)return null;
+ let v=entry.content??entry.data??entry;
+ if(v instanceof Uint8Array)return v;
+ if(v instanceof ArrayBuffer)return new Uint8Array(v);
+ if(ArrayBuffer.isView(v))return new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
+ if(typeof v==='string'){
+  const out=new Uint8Array(v.length);for(let i=0;i<v.length;i++)out[i]=v.charCodeAt(i)&255;return out;
+ }
+ if(entry.asNodeBuffer)return new Uint8Array(entry.asNodeBuffer());
+ return null;
+}
+function zipEntryText(entry){
+ const b=zipEntryBytes(entry);if(!b)return '';
+ try{return new TextDecoder('utf-8').decode(b)}catch(_){return ''}
+}
+function bytesToDataUrl(bytes,path){
+ let binary='';const chunk=0x8000;
+ for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));
+ const ext=(path.split('.').pop()||'png').toLowerCase();
+ const mime=ext==='jpg'||ext==='jpeg'?'image/jpeg':ext==='gif'?'image/gif':ext==='webp'?'image/webp':'image/png';
+ return 'data:'+mime+';base64,'+btoa(binary);
+}
+function extractExcelCellPhotos(wb){
+ const files=wb.files||{};
+ const xml=zipEntryText(files['xl/cellimages.xml']);
+ const relXml=zipEntryText(files['xl/_rels/cellimages.xml.rels']);
+ const result={};
+ if(!xml||!relXml)return result;
+ try{
+  const parser=new DOMParser(),doc=parser.parseFromString(xml,'application/xml'),relDoc=parser.parseFromString(relXml,'application/xml');
+  const byLocal=(root,name)=>Array.from(root.getElementsByTagName('*')).filter(n=>n.localName===name);
+  const rels={};
+  byLocal(relDoc,'Relationship').forEach(r=>{
+   const id=r.getAttribute('Id'),target=r.getAttribute('Target'),mode=r.getAttribute('TargetMode');
+   if(id&&target&&mode!=='External'&&target!=='NULL'){
+    let path=target.replace(/^\/+/,'');
+    if(!path.startsWith('xl/'))path='xl/'+path.replace(/^(\.\.\/)+/,'');
+    rels[id]=path;
+   }
+  });
+  const pics=byLocal(doc,'cellImage');
+  pics.forEach(pic=>{
+   const props=byLocal(pic,'cNvPr')[0];
+   const blip=byLocal(pic,'blip')[0];
+   if(!props||!blip)return;
+   const imageId=props.getAttribute('name');
+   const rid=blip.getAttribute('r:embed')||blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed');
+   const path=rels[rid];if(!imageId||!path)return;
+   const entry=files[path]||files[path.replace(/^xl\//,'')];
+   const bytes=zipEntryBytes(entry);if(bytes&&bytes.length)result[imageId]=bytesToDataUrl(bytes,path);
+  });
+ }catch(err){console.warn('Tidak dapat membaca foto tertanam Excel:',err)}
+ return result;
+}
+function photoFromExcelCell(value,photoMap){
+ const raw=String(value??'').trim();
+ const match=raw.match(/DISPIMG\s*\(\s*["'](ID_[A-Za-z0-9_-]+)["']/i);
+ if(match&&photoMap[match[1]])return photoMap[match[1]];
+ if(/^data:image\//i.test(raw)||/^https?:\/\//i.test(raw))return raw;
+ return '';
+}
+
 $('employeeImport').onchange=async e=>{
  let f=e.target.files[0];if(!f)return;
  try{
   let wb=await workbook(f),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{defval:''});
   if(!rows.length){alert('File katalog belum berisi data.');return}
+  const photoMap=extractExcelCellPhotos(wb);
   const pick=(r,keys)=>{for(const k of keys){const hit=Object.keys(r).find(x=>norm(x)===norm(k));if(hit!=null&&r[hit]!==''&&r[hit]!=null)return r[hit]}return ''};
-  let added=0;
+  let added=0,photos=0,skipped=0;
   for(let r of rows){
    let name=pick(r,['Nama Karyawan','Nama','Nama Lengkap']);
    let card=pick(r,['ID Card','ID','NIK']);
    let shift=String(pick(r,['Shift'])||'').trim().toUpperCase();
    let role=pick(r,['Jabatan','Posisi']);
    let location=String(pick(r,['Lokasi','Lokasi Tugas','Area'])||'').trim().toUpperCase();
-   let photo=String(pick(r,['Foto URL','URL Foto','Foto','Photo URL','Photo','Image URL','Foto Karyawan'])||'').trim();
-   if(!name||!card||!['A','B','C'].includes(shift))continue;
+   let photoCell=pick(r,['Foto Karyawan','Foto URL','URL Foto','Foto','Photo URL','Photo','Image URL']);
+   let photo=photoFromExcelCell(photoCell,photoMap);
+   if(!name||!card||!['A','B','C'].includes(shift)){skipped++;continue}
    if(location&&!['K1','K2','K3','G7','G9','G6','3F','Q1'].includes(location))location='';
    const existing=employees.find(x=>String(x.card).trim()===String(card).trim());
-   const obj={id:existing?.id||Date.now()+Math.floor(Math.random()*100000),name:String(name).trim(),card:String(card).trim(),shift,role:String(role).trim(),location,photo:photo||(existing?.photo||'')};
+   if(!photo&&existing?.photo)photo=existing.photo;
+   const obj={id:existing?.id||Date.now()+Math.floor(Math.random()*100000),name:String(name).trim(),card:String(card).trim(),shift,role:String(role).trim(),location,photo};
    await req(store('employees','readwrite').put(obj));added++;
+   if(photo)photos++;
   }
-  employees=await req(store('employees').getAll());renderAll();
-  alert('Impor selesai. '+added+' data karyawan ditambahkan/diperbarui. Data tanpa Nama, ID Card, atau Shift A/B/C dilewati.');
+  employees=await req(store('employees').getAll());fillEmployeeCatalog();renderAll();
+  alert('Impor selesai. '+added+' data karyawan ditambahkan/diperbarui. Foto berhasil dipasangkan pada '+photos+' karyawan. '+skipped+' baris dilewati karena data wajib tidak lengkap.');
  }catch(err){alert('Gagal membaca katalog: '+err.message)}
  e.target.value='';
 };
