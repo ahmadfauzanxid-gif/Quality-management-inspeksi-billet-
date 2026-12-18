@@ -619,7 +619,8 @@ function renderMeeting(){
   if(!group.length)return '';
   const showShift=sh=>{const people=group.filter(e=>e.shift===sh);if(!people.length)return '';return '<div class="roster-shift"><h4>SHIFT '+sh+' <span class="pill">'+people.length+' orang</span></h4>'+people.map(e=>'<div class="person"><img class="roster-photo" src="'+esc(e.photo||employeePlaceholder())+'" alt="Foto '+esc(e.name)+'"><div><strong>'+esc(e.name)+'</strong><span>'+esc(e.role||'Jabatan belum diisi')+'<br>ID Card: '+esc(e.card)+'</span></div></div>').join('')+'</div>';};
   const shiftsHtml=rosterShift?showShift(rosterShift):shifts.map(showShift).join('');
-  return '<div class="location-card"><h3>Lokasi '+loc+' <span class="pill">'+group.length+' orang</span></h3>'+shiftsHtml+'</div>';
+  const locationTitle=loc==='PENANGGUNG JAWAB'?'PENANGGUNG JAWAB':'Lokasi '+loc;
+  return '<div class="location-card"><h3>'+locationTitle+' <span class="pill">'+group.length+' orang</span></h3>'+shiftsHtml+'</div>';
  }).join('');
  $('locationRoster').innerHTML=rosterHtml||'<div class="roster-empty">Belum ada karyawan yang dijadwalkan bertugas.</div>';
  const sh=$('prepareShift').value,prepared=preparedRosters[sh];
