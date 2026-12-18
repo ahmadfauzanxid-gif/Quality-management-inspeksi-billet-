@@ -138,6 +138,28 @@ td,th{border-color:#dce5ed!important}
  #employeeForm .toolbar>*{max-width:100%}
 }
 
+
+/* === PRESENTATION MODE: clearer separation of charts and personnel === */
+#meeting .meeting-section{margin-top:22px;padding:clamp(16px,2.2vw,26px);border-radius:18px;box-shadow:0 12px 30px rgba(16,43,70,.065)}
+#meeting .meeting-chart-section{background:linear-gradient(145deg,#fff 0%,#f5faff 100%);border-top:4px solid #2582b5}
+#meeting .meeting-roster-section{background:linear-gradient(145deg,#fff 0%,#f7fbf9 100%);border-top:4px solid #16845b}
+#meeting .meeting-section-heading{margin-bottom:16px}
+#meeting .meeting-section-heading h2{font-size:clamp(17px,1.5vw,22px);margin:4px 0 5px;color:var(--navy)}
+#meeting .meeting-section-heading p{margin:0;color:var(--muted);font-size:12px}
+#meeting .meeting-section-kicker{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#287caa}
+#meeting .meeting-roster-section .meeting-section-kicker{color:#16845b}
+#meeting .meeting-charts{gap:16px}
+#meeting .meeting-chart{background:#fff;padding:16px;border-radius:15px;box-shadow:0 5px 16px rgba(16,43,70,.045)}
+#meeting .location-grid{gap:14px}
+#meeting .location-card{box-shadow:0 5px 16px rgba(16,43,70,.045);border-radius:14px;padding:15px}
+#meeting .roster-shift{padding-top:2px}
+#meeting .roster-empty{padding:22px;border:1px dashed #cbd8e3;border-radius:12px;color:var(--muted);background:#fff;text-align:center}
+#meeting.fullscreen-mode{padding:clamp(14px,2vw,30px);background:linear-gradient(180deg,#eaf1f7 0%,#f7f9fc 100%)}
+#meeting.fullscreen-mode .meeting-section{margin-top:24px}
+#meeting.fullscreen-mode .meeting-chart canvas{max-height:210px}
+@media(max-width:900px){#meeting .meeting-charts{grid-template-columns:repeat(3,minmax(0,1fr))}#meeting .location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#meeting .meeting-charts{grid-template-columns:1fr}#meeting .location-grid{grid-template-columns:1fr}}
+
 </style></head>
 <body>
 <header class="app-header">
@@ -240,8 +262,8 @@ td,th{border-color:#dce5ed!important}
   <div class="card"><div class="k">Data indikator tersedia</div><div class="v" id="meetAvailable">—</div><div class="k">Dari total 18 data shift</div></div>
   <div class="card"><div class="k">Karyawan terdaftar</div><div class="v" id="meetEmployees">0</div><div class="k">Daftar personel aktif</div></div>
  </div>
- <section class="panel"><h2 style="font-size:16px;margin-top:0">Grafik Lingkaran Pencapaian per Shift</h2><div class="meeting-charts" id="meetingCharts"></div></section>
- <section class="panel"><div class="sectionhead"><div><h2>Penempatan Karyawan per Lokasi</h2><div class="note">Daftar personel dikelompokkan menurut lokasi dan shift kerja.</div></div><span class="pill" id="meetingDate"></span></div><div class="location-grid" id="locationRoster"></div></section>
+ <section class="panel meeting-section meeting-chart-section"><div class="meeting-section-heading"><span class="meeting-section-kicker">KINERJA OPERASIONAL</span><h2>Grafik Lingkaran Pencapaian per Shift</h2><p>Ringkasan indikator harian untuk Shift A, B, dan C.</p></div><div class="meeting-charts" id="meetingCharts"></div></section>
+ <section class="panel meeting-section meeting-roster-section"><div class="sectionhead"><div class="meeting-section-heading"><span class="meeting-section-kicker">PERSONEL BERTUGAS</span><h2>Penempatan Karyawan per Lokasi</h2><p>Hanya lokasi dan shift yang memiliki karyawan bertugas yang ditampilkan.</p></div><span class="pill" id="meetingDate"></span></div><div class="location-grid" id="locationRoster"></div></section>
 </section>
 
 <section id="files" class="page">
@@ -346,13 +368,25 @@ function parseProduction(wb){
 async function importFiles(files){if(!files.length)return;let found={attendance:false,t1:false,production:false};for(let f of files){try{let wb=await workbook(f);if(wb.SheetNames.includes('TINGKAT KEHADIRAN')||wb.SheetNames.includes('T1')){parseT1(wb);parseAttendance(wb);found.attendance=true}if(['MFD','EKSPOR','BALOK'].some(s=>wb.SheetNames.includes(s))){parseProduction(wb);found.production=true}}catch(e){console.error(e)}}await saveKV('boardData',boardData);await saveKV('boardMeta',boardMeta);$('status').textContent='Impor selesai: '+(found.attendance?'Data kehadiran/T1 terbaca. ':'')+(found.production?'Data MFD/Ekspor/Balok terbaca. ':'')+'Sumber disimpan di database lokal.';renderAll()}
 function renderBoard(){let h='<table><thead><tr><th rowspan="2">No</th><th rowspan="2">Nama Indikator</th><th rowspan="2">Shift</th><th colspan="2">Target</th><th rowspan="2">Periode Statistik</th><th colspan="3">Data Tiga Bulan Sebelumnya</th><th rowspan="2">Bulan ini</th><th colspan="4">Data Mingguan Bulan ini</th><th colspan="7">Data 7 Hari Terakhir</th><th rowspan="2">Tren</th><th rowspan="2">Penyebab dan tindakan perbaikan</th></tr><tr><th>Nilai Standar</th><th>Satuan</th><th>'+esc(boardMeta.months?.[0]??'Sep')+'</th><th>'+esc(boardMeta.months?.[1]??'Okt')+'</th><th>'+esc(boardMeta.months?.[2]??'Nov')+'</th><th>'+esc(boardMeta.weeks?.[0]??'M1')+'</th><th>'+esc(boardMeta.weeks?.[1]??'M2')+'</th><th>'+esc(boardMeta.weeks?.[2]??'M3')+'</th><th>'+esc(boardMeta.weeks?.[3]??'M4')+'</th>'+(boardMeta.days||[10,11,12,13,14,15,16]).map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>';
  IND.forEach((it,i)=>shifts.forEach((s,j)=>{let o=boardData[i+'-'+s]||{},arr=[...(o.months||[]),o.month,...(o.weeks||[]),...(o.days||[])];h+='<tr><td>'+(j===0?i+1:'')+'</td><td class="name">'+(j===0?esc(it.name):'')+'</td><td>'+s+'</td><td>'+(j===0?it.standard:'')+'</td><td>'+(j===0?it.unit:'')+'</td><td>Harian</td>'+[0,1,2].map(k=>'<td>'+fmt(arr[k],i)+'</td>').join('')+'<td>'+fmt(o.month,i)+'</td>'+[0,1,2,3].map(k=>'<td>'+fmt((o.weeks||[])[k],i)+'</td>').join('')+[0,1,2,3,4,5,6].map(k=>'<td>'+fmt((o.days||[])[k],i)+'</td>').join('')+'<td>'+esc(o.trend||'—')+'</td><td class="name">'+esc(o.reason||'')+'</td></tr>'}));$('board').innerHTML=h+'</tbody></table>'}
-function hasIndicatorValue(v){return v!==null&&v!==undefined&&v!==''&&v!=='OFF'&&v!=='/'&&!(typeof v==='number'&&Number.isNaN(v))}
+function hasIndicatorValue(v){
+ if(v===null||v===undefined||v===''||v==='OFF'||v==='/')return false;
+ if(typeof v==='number')return Number.isFinite(v);
+ const t=String(v).trim().toLowerCase();
+ return !['nan','nan%','—','-','off','/','null','undefined'].includes(t);
+}
+// Grafik per shift memakai kolom tanggal paling kanan (tanggal terbaru pada tabel),
+// bukan kolom "Bulan ini".
+function latestDailyValue(i,shift){
+ const row=boardData[i+'-'+shift];
+ if(!row||!Array.isArray(row.days)||!row.days.length)return null;
+ return row.days[row.days.length-1];
+}
 function renderCharts(){
  if(!window.Chart)return;
  Object.values(charts).forEach(c=>c.destroy());charts={};
- $('shiftPieCards').innerHTML=shifts.map(s=>'<div class="shift-pie-card"><h4>Shift '+s+'</h4><canvas id="pieShift'+s+'"></canvas><div class="shift-values">'+IND.map((it,i)=>{let v=boardData[i+'-'+s]?.month;return '<div class="shift-value"><span>'+esc(it.name)+'</span><strong>'+esc(fmt(v,i))+(v==null?'':' '+(it.unit==='Persen'?'':it.unit))+'</strong></div>'}).join('')+'</div></div>').join('');
+ $('shiftPieCards').innerHTML=shifts.map(s=>'<div class="shift-pie-card"><h4>Shift '+s+'</h4><canvas id="pieShift'+s+'"></canvas><div class="shift-values">'+IND.map((it,i)=>{let v=latestDailyValue(i,s);return '<div class="shift-value"><span>'+esc(it.name)+'</span><strong>'+esc(fmt(v,i))+(v==null?'':' '+(it.unit==='Persen'?'':it.unit))+'</strong></div>'}).join('')+'</div></div>').join('');
  shifts.forEach(s=>{
-   const available=IND.filter((it,i)=>hasIndicatorValue(boardData[i+'-'+s]?.month)).length;
+   const available=IND.filter((it,i)=>hasIndicatorValue(latestDailyValue(i,s))).length;
    const centerText={id:'centerText'+s,afterDraw(chart){const {ctx,chartArea}=chart;if(!chartArea)return;ctx.save();ctx.font='bold 24px Arial';ctx.fillStyle='#102b46';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(available+'/6',(chartArea.left+chartArea.right)/2,(chartArea.top+chartArea.bottom)/2);ctx.restore()}};
    charts['pie'+s]=new Chart($('pieShift'+s),{type:'doughnut',data:{labels:['Data tersedia','Data belum tersedia'],datasets:[{data:[available,6-available],backgroundColor:['#287caa','#e5eaf0'],borderWidth:1}]},options:{responsive:true,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+' indikator'}}}},plugins:[centerText]});
  });
@@ -568,20 +602,24 @@ function renderMeeting(){
  $('meetEmployees').textContent=employees.length;
  $('meetingDate').textContent=new Date().toLocaleDateString('id-ID',{dateStyle:'full'});
  Object.values(meetingCharts).forEach(c=>c.destroy());meetingCharts={};
- $('meetingCharts').innerHTML=shifts.map(sh=>'<div class="meeting-chart"><h3>Shift '+sh+'</h3><canvas id="meetingPie'+sh+'"></canvas><div class="shift-values">'+IND.map((it,i)=>{const v=boardData[i+'-'+sh]?.month;return '<div class="shift-value"><span>'+esc(it.name)+'</span><strong>'+esc(fmt(v,i))+(v==null?'':' '+(it.unit==='Persen'?'':it.unit))+'</strong></div>'}).join('')+'</div></div>').join('');
+ $('meetingCharts').innerHTML=shifts.map(sh=>'<div class="meeting-chart"><h3>Shift '+sh+'</h3><canvas id="meetingPie'+sh+'"></canvas><div class="shift-values">'+IND.map((it,i)=>{const v=latestDailyValue(i,sh);return '<div class="shift-value"><span>'+esc(it.name)+'</span><strong>'+esc(fmt(v,i))+(v==null?'':' '+(it.unit==='Persen'?'':it.unit))+'</strong></div>'}).join('')+'</div></div>').join('');
  shifts.forEach(sh=>{
-  const available=IND.filter((it,i)=>hasIndicatorValue(boardData[i+'-'+sh]?.month)).length;
+  const available=IND.filter((it,i)=>hasIndicatorValue(latestDailyValue(i,sh))).length;
   const centerText={id:'meetCenter'+sh,afterDraw(chart){const a=chart.chartArea;if(!a)return;const ctx=chart.ctx;ctx.save();ctx.font='bold 22px Arial';ctx.fillStyle='#102b46';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(available+'/6',(a.left+a.right)/2,(a.top+a.bottom)/2);ctx.restore()}};
   meetingCharts[sh]=new Chart($('meetingPie'+sh),{type:'doughnut',data:{labels:['Data tersedia','Data belum tersedia'],datasets:[{data:[available,6-available],backgroundColor:['#287caa','#e5eaf0'],borderWidth:1}]},options:{responsive:true,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+' indikator'}}}},plugins:[centerText]});
  });
- $('locationRoster').innerHTML=WORK_LOCATIONS.map(loc=>{
+ const rosterHtml=WORK_LOCATIONS.map(loc=>{
   const group=employees.filter(e=>(e.location||'')===loc);
-  return '<div class="location-card"><h3>Lokasi '+loc+' <span class="pill">'+group.length+' orang</span></h3>'+shifts.map(sh=>{
+  // Sembunyikan seluruh kartu lokasi jika tidak ada personel aktif di lokasi tersebut.
+  if(!group.length)return '';
+  const activeShifts=shifts.map(sh=>{
    const people=group.filter(e=>e.shift===sh);
    if(!people.length)return '';
-   return '<h4>SHIFT '+sh+' ('+people.length+')</h4>'+people.map(e=>'<div class="person"><img class="roster-photo" src="'+esc(e.photo||employeePlaceholder())+'" alt="Foto '+esc(e.name)+'"><div><strong>'+esc(e.name)+'</strong><span>'+esc(e.role||'Jabatan belum diisi')+'<br>ID Card: '+esc(e.card)+'</span></div></div>').join('');
-  }).join('')+'</div>';
+   return '<div class="roster-shift"><h4>SHIFT '+sh+' <span class="pill">'+people.length+' orang</span></h4>'+people.map(e=>'<div class="person"><img class="roster-photo" src="'+esc(e.photo||employeePlaceholder())+'" alt="Foto '+esc(e.name)+'"><div><strong>'+esc(e.name)+'</strong><span>'+esc(e.role||'Jabatan belum diisi')+'<br>ID Card: '+esc(e.card)+'</span></div></div>').join('')+'</div>';
+  }).join('');
+  return '<div class="location-card"><h3>Lokasi '+loc+' <span class="pill">'+group.length+' orang</span></h3>'+activeShifts+'</div>';
  }).join('');
+ $('locationRoster').innerHTML=rosterHtml||'<div class="roster-empty">Belum ada karyawan yang dijadwalkan bertugas.</div>';
 }
 $('meetingFullscreen').onclick=async()=>{const el=$('meeting');try{if(!document.fullscreenElement){await el.requestFullscreen();el.classList.add('fullscreen-mode')}else await document.exitFullscreen()}catch(e){el.classList.toggle('fullscreen-mode')}};
 $('meetingExit').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();$('meeting').classList.remove('fullscreen-mode');document.querySelector('nav button[data-page="dashboard"]').click()};
